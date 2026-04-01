@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Anime Restaurado</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Love+Light&family=Quicksand:wght@400;600&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        @keyframes rippleEffect { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+        @keyframes autoZoomSlow { 0%, 100% { transform: scale(1.1); } 50% { transform: scale(1.2); } }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.15); } }
+        @keyframes heartCascade { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; } 
+            10% { opacity: 0.3; } 
+            90% { opacity: 0.3; } 
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } 
+        }
+        @keyframes breathingZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        .ripple-ring { animation: rippleEffect 0.6s ease-out forwards; position: fixed; pointer-events: none; border: 2px solid #FF89A2; border-radius: 50%; width: 24px; height: 24px; z-index: 9999; }
+        .animate-auto-zoom { animation: autoZoomSlow 15s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 20s linear infinite; }
+        .animate-heartbeat { animation: heartBeat 1.2s infinite; }
+        .animate-heart-cascade { animation: heartCascade linear infinite; position: absolute; top: -50px; }
+        .animate-breathing { animation: breathingZoom 3s ease-in-out infinite; display: inline-block; }
+
+        .font-amore { font-family: 'Pinyon Script', 'Mrs Saint Delafield', cursive; }
+        .font-msg { font-family: 'Quicksand', sans-serif; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #ff89a2; border-radius: 10px; }
+        
+        body { 
+            background-color: #050505; 
+            color: white; 
+            overflow-x: hidden;
+            overflow-y: auto;
+            margin: 0; 
+            min-height: 100vh; 
+            width: 100vw; 
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            justify-content: flex-start;
+        }
+
+        @media (min-width: 1024px) {
+            body { overflow: hidden; justify-content: center; }
+        }
+        
+        #wallpaper {
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            transition: opacity 0.5s ease-in-out, background-image 0.8s ease-in-out;
+        }
+
+        .opacity-dot {
+            width: 6px;
+            height: 4px;
+            border-radius: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        .opacity-dot.active {
+            background: #ff89a2;
+            box-shadow: 0 0 5px #ff89a2;
+        }
+
+        #heart-cascade-container {
+            transition: opacity 2s ease-in-out;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- Fondo de pantalla -->
+    <div id="wallpaper" class="fixed inset-0 z-0 pointer-events-none bg-cover bg-center opacity-[0.40]" style="background-image: url('https://xatimg.com/image/38c2BtK9XY3t.png');"></div>
+
+    <!-- Cascada de corazones -->
+    <div id="heart-cascade-container" class="fixed inset-0 pointer-events-none z-[100] overflow-hidden opacity-0 hidden"></div>
+
+    <audio id="bg-audio" loop preload="auto">
+        <source src="https://www.dropbox.com/scl/fi/63xu22zndkz5y3i18eo5s/Chord-Overstreet-Hold-On.mp3?rlkey=hcqsagn4bcj6dfxqjor3a0ol3&st=hncse85n&raw=1" type="audio/mpeg">
+    </audio>
+
+    <!-- CONTENEDOR UI -->
+    <div id="main-container" class="max-w-[1440px] w-full min-h-[90vh] lg:h-[85vh] flex flex-col lg:flex-row gap-6 lg:gap-4 relative z-10 items-center lg:items-end p-4 md:p-8 lg:p-4">
+        
+        <!-- BARRA LATERAL IZQUIERDA -->
+        <div id="left-sidebar" class="flex flex-col items-center gap-6 w-full lg:w-[80px] shrink-0 justify-center lg:justify-end transition-all duration-500 order-2 lg:order-1">
+            <div id="sidebar-capsule" class="w-full max-w-[300px] lg:max-w-none py-5 bg-[#111]/30 backdrop-blur-md rounded-[2.5rem] lg:rounded-full flex flex-row lg:flex-col items-center justify-around lg:justify-center gap-6 border border-white/5 shadow-2xl px-6 lg:px-0">
+                <div class="flex flex-row lg:flex-col gap-6 lg:gap-4 items-center">
+                    <div onclick="window.open('https://xat.me/xTakis', '_blank')" class="flex flex-col items-center group cursor-pointer">
+                        <i data-lucide="heart" class="w-5 h-5 fill-white hover:scale-110 animate-breathing"></i>
+                        <span id="label-married" class="text-[8px] font-bold text-[#ff89a2] uppercase mt-1">Married</span>
+                    </div>
+                    <div onclick="window.open('https://www.flickr.com/photos/takisdesign/', '_blank')" class="flex flex-col items-center group cursor-pointer">
+                        <i data-lucide="heart" class="w-5 h-5 fill-white hover:scale-110 animate-breathing"></i>
+                        <span id="label-gallery" class="text-[8px] font-bold text-[#ff89a2] uppercase mt-1">Galería</span>
+                    </div>
+                </div>
+                <div class="flex flex-row lg:flex-col items-center gap-4 lg:gap-3 lg:border-t border-white/5 lg:pt-4">
+                    <button onclick="setLang('EN')" class="text-[10px] font-bold lang-btn" id="btn-en">EN</button>
+                    <button onclick="setLang('ES')" class="text-[10px] font-bold lang-btn text-[#ff89a2]" id="btn-es">ES</button>
+                </div>
+                <div class="flex flex-col items-center text-[#ff89a2] cursor-pointer" onclick="openStats(event)" title="Estadísticas">
+                    <i data-lucide="eye" class="w-5 h-5 lg:w-4 lg:h-4"></i>
+                    <span id="visits-count" class="text-[10px] font-bold">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIDGETS CENTRO -->
+        <div id="desktop-widgets" class="flex flex-col items-center justify-end pb-8 w-full lg:w-[130px] shrink-0 gap-14 lg:gap-16 transition-all duration-500 order-3 lg:order-2">
+            <!-- Opacity -->
+            <div class="bg-[#111]/30 backdrop-blur-md rounded-full p-4 flex flex-col items-center border border-white/5 shadow-xl cursor-pointer group w-full max-w-[150px] lg:max-w-none" onclick="adjustOpacity()">
+                <span class="text-[7px] text-gray-500 font-bold uppercase mb-2 tracking-tighter group-hover:text-[#ff89a2]">Opacity</span>
+                <div class="flex gap-1" id="opacity-bar"></div>
+            </div>
+
+            <!-- Calendario -->
+            <div class="bg-[#111]/30 backdrop-blur-xl rounded-[2.5rem] p-6 flex flex-col items-center border border-white/5 shadow-xl w-full max-w-[150px] lg:max-w-none">
+                <span id="cal-day" class="text-5xl font-light leading-none animate-breathing">--</span>
+                <span id="cal-month" class="text-[10px] font-bold text-[#ff89a2] uppercase tracking-[0.25em] mt-2">---</span>
+            </div>
+            
+            <!-- Controles -->
+            <div class="h-[280px] bg-[#111]/30 backdrop-blur-xl rounded-[3rem] flex flex-col items-center border border-white/5 shadow-xl w-full max-w-[150px] lg:max-w-none p-6">
+                <div class="flex flex-col items-center flex-1 justify-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center relative group overflow-hidden shadow-lg mb-3">
+                        <i data-lucide="heart" class="w-6 h-6 text-[#d53053] animate-heartbeat fill-[#d53053]"></i>
+                        <div class="absolute inset-0 bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span id="fill-percent" class="text-[9px] font-black text-[#ff89a2]">0%</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <span id="days-passed" class="text-[11px] font-black block uppercase tracking-tight leading-tight">0 DÍAS</span>
+                        <span id="days-left-msg" class="text-[8px] font-bold text-[#ff89a2] uppercase block mt-1">...</span>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 mt-auto">
+                    <button id="play-btn" onclick="togglePlay(event)" class="w-10 h-10 rounded-full bg-white text-[#ff89a2] flex items-center justify-center shadow-lg active:scale-90">
+                        <i data-lucide="play" class="w-5 h-5 fill-[#ff89a2]"></i>
+                    </button>
+                    <button onclick="toggleCascade()" class="w-10 h-10 rounded-full bg-[#ff89a2]/70 text-white flex items-center justify-center shadow-md active:scale-90">
+                        <i data-lucide="arrow-up" class="w-5 h-5" id="cascade-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA CENTRAL (IMAGEN Y FOTO ROSA) -->
+        <div class="flex-1 flex flex-col items-center w-full min-w-0 order-1 lg:order-3">
+            <div class="flex flex-col items-center w-full shrink-0">
+                <h1 class="text-6xl md:text-8xl font-amore text-white tracking-widest mb-6 drop-shadow-[0_0_20px_rgba(255,137,162,0.5)] text-center">`Coquita~</h1>
+                <div class="z-[50] bg-[#111]/30 backdrop-blur-lg px-8 lg:px-10 py-3.5 rounded-full flex items-center gap-8 lg:gap-12 border border-white/10 shadow-xl mb-8 overflow-x-auto max-w-[98%] no-scrollbar">
+                    <button onclick="setTab('INICIO')" id="tab-INICIO" class="tab-btn px-6 py-2 rounded-full text-[11px] font-bold transition-all bg-[#ff89a2]/70 text-white uppercase">INICIO</button>
+                    <button onclick="setTab('CARRETE')" id="tab-CARRETE" class="tab-btn px-6 py-2 rounded-full text-[11px] font-bold transition-all text-gray-400 hover:text-white uppercase">CARRETE</button>
+                    <button onclick="setTab('RECUERDOS')" id="tab-RECUERDOS" class="tab-btn px-6 py-2 rounded-full text-[11px] font-bold transition-all text-gray-400 hover:text-white uppercase">RECUERDOS</button>
+                </div>
+            </div>
+
+            <div id="main-content-window" class="w-full aspect-[4/5] lg:aspect-auto lg:flex-1 relative rounded-[3rem] overflow-hidden bg-[#111]/50 shadow-2xl border border-white/5 group mb-4">
+                <div id="view-INICIO" class="w-full h-full cursor-grab active:cursor-grabbing relative overflow-hidden">
+                    <img src="https://xatimg.com/image/38c2BtK9XY3t.png" class="w-full h-full object-cover animate-auto-zoom" id="draggable-img" alt="I">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+                <div id="view-CARRETE" class="w-full h-full py-10 flex justify-center bg-[#0a0a0a]/50 hidden"><div class="w-[92%] h-full overflow-y-auto custom-scrollbar pr-4"><div class="columns-2 md:columns-3 gap-6 space-y-6 pb-6" id="carrete-grid"></div></div></div>
+                <div id="view-RECUERDOS" class="w-full h-full py-10 flex justify-center bg-[#0a0a0a]/50 hidden"><div class="w-[92%] h-full overflow-y-auto custom-scrollbar pr-4"><div class="columns-1 md:columns-2 gap-8 space-y-8 pb-6" id="recuerdos-grid"></div></div></div>
+                <div class="absolute inset-0 rounded-[3rem] pointer-events-none z-[60] ring-[1px] ring-inset ring-[#ff89a2]/40"></div>
+            </div>
+
+            <!-- FOTO CIRCULAR ROSA (CENTRADA) -->
+            <div class="flex items-center justify-center my-12 shrink-0">
+                <div class="w-20 h-20 relative flex items-center justify-center group shrink-0">
+                    <div class="absolute inset-0 flex items-center justify-center animate-spin-slow pointer-events-none">
+                       <div id="heart-ring-1" class="relative w-full h-full flex items-center justify-center"></div>
+                    </div>
+                    <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-transparent bg-[#111]/30 shadow-xl relative z-10 transition-transform group-hover:scale-110">
+                        <img src="https://xatimg.com/image/I95vTaMO4j8f.jpg" class="w-full h-full object-cover" alt="Pink">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (DEDICATORIA Y FOTO BLANCA) -->
+        <div id="right-column" class="flex-1 flex flex-col items-center lg:justify-end w-full lg:min-w-[360px] pb-12 order-3">
+            
+            <!-- FOTO CIRCULAR BLANCA (CENTRADA SOBRE EL CUADRO) -->
+            <div class="flex-1 flex items-center justify-center my-12 shrink-0 relative z-20">
+                <div class="w-20 h-20 relative flex items-center justify-center group shrink-0">
+                    <div class="absolute inset-0 flex items-center justify-center animate-spin-slow pointer-events-none" style="animation-direction: reverse;">
+                        <div id="heart-ring-2" class="relative w-full h-full flex items-center justify-center"></div>
+                    </div>
+                    <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-transparent bg-[#111]/30 shadow-xl relative z-10 transition-transform group-hover:scale-110">
+                        <img src="https://xatimg.com/image/thpx0MdSPb1C.jpg" class="w-full h-full object-cover" alt="White">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedicatoria -->
+            <div class="flex-[1.5] lg:flex-[1.2] bg-[#111]/50 backdrop-blur-xl rounded-[3rem] border border-white/5 shadow-2xl flex flex-col overflow-hidden relative min-h-[400px] lg:min-h-0 w-full">
+                <div class="px-6 py-5 border-b border-white/5 flex items-center justify-center bg-white/5 shrink-0">
+                    <span id="label-dedication" class="text-[11px] font-bold tracking-[0.5em] text-[#ff89a2] uppercase">Dedicatoria</span>
+                </div>
+                <div class="flex-1 overflow-y-auto custom-scrollbar p-8 lg:p-10 flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff89a2]/30 mb-5 shadow-xl">
+                        <img src="https://xatimg.com/image/WJS8j7bIDf7e.jpg" class="w-full h-full object-cover" alt="Profile">
+                    </div>
+                    <p class="text-[16px] lg:text-[14px] font-msg leading-relaxed text-gray-200 italic text-center whitespace-pre-wrap flex-1" id="dedication-text"></p>
+                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff89a2]/20 mt-8 mb-2 shadow-2xl shrink-0">
+                        <img src="https://xatimg.com/image/Wl6hHPYZ0rIN.gif" class="w-full h-full object-cover" alt="GIF">
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5 text-center shrink-0 w-full">
+                        <span id="dedication-footer" class="text-[#ff89a2] font-bold tracking-[0.5em] text-[11px] uppercase block">Atte: Tu Takito ♡</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones Wallpapers y Modo -->
+            <div id="bottom-controls" class="flex flex-row gap-8 h-[120px] lg:h-[100px] transition-all duration-500 w-full mt-10">
+                <div onclick="cycleWallpapers(event)" class="flex-1 bg-[#111]/30 backdrop-blur-xl rounded-[3rem] border border-white/5 shadow-2xl flex items-center justify-center overflow-hidden cursor-pointer group hover:bg-[#111]/50 transition-all">
+                    <div class="flex flex-col items-center gap-2 text-center">
+                        <div class="w-20 h-20 relative flex items-center justify-center mb-[-8px] scale-90">
+                            <div class="absolute inset-0 flex items-center justify-center animate-spin-slow pointer-events-none">
+                                <div id="heart-ring-wallpapers" class="relative w-full h-full flex items-center justify-center"></div>
+                            </div>
+                            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#a2ffe8]/40 group-hover:scale-110 transition-transform bg-[#111]/30 relative z-10 shadow-xl">
+                                <img src="https://xatimg.com/image/THHBIuLHGJes.gif" class="w-full h-full object-cover" alt="Wp">
+                            </div>
+                        </div>
+                        <span id="btn-wallpapers-label" class="text-[10px] lg:text-[8px] font-black uppercase text-[#ff89a2]">Wallpapers 1</span>
+                    </div>
+                </div>
+
+                <div id="mode-btn-container" onclick="toggleViewMode(event)" class="flex-1 bg-[#111]/30 backdrop-blur-xl rounded-[3rem] border border-white/5 shadow-2xl flex items-center justify-center cursor-pointer group hover:bg-[#111]/50 transition-all">
+                    <div class="flex flex-col items-center gap-3 text-center">
+                        <div class="w-12 h-12 lg:w-10 lg:h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform text-[#ff89a2] shadow-inner">
+                            <i data-lucide="monitor" class="w-6 h-6 lg:w-5 lg:h-5"></i>
+                        </div>
+                        <span id="view-mode-text" class="text-[10px] lg:text-[8px] font-bold tracking-[0.4em] text-gray-400 uppercase group-hover:text-white">Modo: PC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREDITOS -->
+    <div class="w-full flex justify-center pb-8 pt-4 opacity-30 z-[5] shrink-0">
+        <span class="text-[10px] text-gray-400 tracking-[0.4em] uppercase">тaкιѕ™ DESIGN</span>
+    </div>
+
+    <!-- MODAL ESTADÍSTICAS -->
+    <div id="modal-stats" class="fixed inset-0 z-[150] bg-black/90 backdrop-blur-lg flex items-center justify-center p-6 hidden">
+        <div class="bg-[#111] border border-white/10 shadow-[0_0_50px_rgba(255,137,162,0.2)] rounded-[3rem] p-10 w-full max-w-lg">
+            <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-6">
+                <h3 class="text-[#ff89a2] font-black uppercase text-sm flex items-center gap-3"><i data-lucide="globe" class="w-6 h-6"></i> Visitas por País</h3>
+                <button onclick="closeStats()" class="text-gray-500 hover:text-white transition-all hover:rotate-90"><i data-lucide="x" class="w-8 h-8"></i></button>
+            </div>
+            <div id="stats-list" class="grid grid-cols-3 sm:grid-cols-4 gap-6 max-h-[50vh] overflow-y-auto custom-scrollbar pr-4 py-4"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[200] bg-black/98 flex items-center justify-center p-2 backdrop-blur-md hidden">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 lg:top-10 lg:right-10 z-[210] text-[#ff89a2] hover:scale-125 transition-transform"><i data-lucide="x" class="w-10 h-10 lg:w-14 lg:h-14"></i></button>
+        <button onclick="changeLightboxImage(-1)" class="absolute left-2 lg:left-10 z-[210] p-4 text-[#ff89a2] hover:text-white bg-black/20 hover:bg-[#ff89a2]/10 rounded-full transition-all group"><i data-lucide="chevron-left" class="w-10 h-10 lg:w-16 lg:h-16"></i></button>
+        <div class="relative flex items-center justify-center w-full h-full"><img id="lightbox-img" src="" class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain border border-white/10 select-none"></div>
+        <button onclick="changeLightboxImage(1)" class="absolute right-2 lg:right-10 z-[210] p-4 text-[#ff89a2] hover:text-white bg-black/20 hover:bg-[#ff89a2]/10 rounded-full transition-all group"><i data-lucide="chevron-right" class="w-10 h-10 lg:w-16 lg:h-16"></i></button>
+    </div>
+
+    <!-- LOGICA -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, doc, setDoc, onSnapshot, increment } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        const wallpapersList = ["https://xatimg.com/image/38c2BtK9XY3t.png", "https://xatimg.com/image/I62SoNe3FKI1.png", "https://xatimg.com/image/Xj6V68pPrHDu.jpg", "https://xatimg.com/image/eyBxCIJv5q3V.png", "https://xatimg.com/image/Bi999koLPpMJ.jpg"];
+        const galleryImages = ["https://xatimg.com/image/UwVRSWfw8vEV.jpg","https://xatimg.com/image/VHwozNmivrPn.jpg","https://xatimg.com/image/v36lVpHCwLUo.jpg","https://xatimg.com/image/Kt7ybMUvDQ5S.jpg","https://xatimg.com/image/QZ6SfYUZzlHC.jpg","https://xatimg.com/image/UTbagJfZ2Tty.jpg","https://xatimg.com/image/7cnPWTHlITIX.jpg","https://xatimg.com/image/Z0cB7TZYEc36.jpg","https://xatimg.com/image/w8dRYqKWxW2X.jpg","https://xatimg.com/image/YYMWgLcTZiWv.jpg","https://xatimg.com/image/yBIuwWJo7Ykt.jpg","https://xatimg.com/image/N3Sev3WBjNiD.jpg","https://xatimg.com/image/bFY09lxUFakd.jpg","https://xatimg.com/image/iWgqaYoCtCj1.jpg","https://xatimg.com/image/0NmyyC9Q2BKJ.jpg","https://xatimg.com/image/TWYWd4JNT4Xt.jpg","https://xatimg.com/image/2MOYxojbWX64.jpg","https://xatimg.com/image/uFrBp1yCVFU9.jpg","https://xatimg.com/image/dL0FYD9TqycU.jpg","https://xatimg.com/image/a7FX96ws4Wj3.jpg","https://xatimg.com/image/KXVhmdftIvsI.jpg"];
+        const recuerdosImages = ["https://xatimg.com/image/LzhDHmlMmT9G.jpg", "https://xatimg.com/image/Mvc6zINOom5t.png", "https://xatimg.com/image/5s9mgeykvOyW.png", "https://xatimg.com/image/2BLmWSY2JAWI.png", "https://xatimg.com/image/zyqXr0yhCaCi.png"];
+
+        let currentLightboxList = [], currentLightboxIndex = 0;
+        
+        // TRADUCCION COMPLETA RESTAURADA
+        const translations = {
+            ES: { 
+                tabInicio: "INICIO", tabCarrete: "CARRETE", tabRecuerdos: "RECUERDOS", 
+                labelMarried: "Married", labelGallery: "Galería", labelDedication: "Dedicatoria", 
+                labelDedicationFooter: "Atte: Tu Takito ♡", btnWallpapers: "Wallpapers", 
+                btnMode: "Modo: ", pc: "PC", mobile: "Móvil", days: "DÍAS", loading: "Cargando...", 
+                today: "¡Hoy es el 03!", left: "Faltan ", months: ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'], 
+                dedication: `Hola mi amoooooor, la verdad es que moría por hacerte saber una vez más cuan importante eres para mí asi que voy a ser honesto contigo: no sé en qué momento te volviste tan importante para mí. Según yo todo iba tranquilo, normal… y de repente ya ando pensando en ti a cada rato, sonriendo como tonto cuando me acuerdo de algo que dijiste, y hasta extrañándote aunque hayan pasado cinco minutos.\n\nLa neta es que tienes algo peligroso… porque no solo me gustas, me encantas en todos los sentidos. Me gusta tu forma de ser, tu risa, tu manera de hablar… y también cómo, sin hacer mucho, logras provocarme más de lo que debería admitir… y más cuando andas en tu modo Coquita, porque ahí sí ya valí.\n\nContigo todo se siente diferente. Puedes hacer que un día normal se vuelva especial, o que yo esté de malas y en dos minutos ya me tengas riendo otra vez. Aunque también hay que decirlo… tienes un talento especial para dejarme pensando cosas que mejor ni digo en voz alta, porque luego me exhibo solo… y peor tantito cuando se me antojan tus besos como si fueran mis Takis favoritos.\n\nY sí, puede que a veces me haga el interesante… pero la verdad es que contigo se me cae todo el teatro. Me tienes bien ganado. Eres ese tipo de persona que no solo quiero para pasar el rato… sino para quedarme, para seguir compartiendo momentos, risas, y también uno que otro beso robado (o varios, si me dejas).\n\nGracias por ser tú, por aguantarme, por hacerme sentir así… y por convertirte, sin pedir permiso, en una de mis partes favoritas del día.\n\nY solo para que te quede claro… si te sigo molestando, es porque me encantas. Y si te sigo buscando… es porque contigo siempre quiero un poquito más… aunque eso incluya invitarte una Coquita y unos Takis solo para tener pretexto de verte. 🩷💚` 
+            },
+            EN: { 
+                tabInicio: "HOME", tabCarrete: "REEL", tabRecuerdos: "MEMORIES", 
+                labelMarried: "Married", labelGallery: "Gallery", labelDedication: "Dedication", 
+                labelDedicationFooter: "By: Your Takito ♡", btnWallpapers: "Wallpapers", 
+                btnMode: "Mode: ", pc: "PC", mobile: "Mobile", days: "DAYS", loading: "Loading...", 
+                today: "Today is the 3rd!", left: "Left: ", months: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], 
+                dedication: `Hello my love, honestly I was dying to let you know once again how important you are to me, so I'm going to be honest with you: I don't know at what point you became so important to me. I thought everything was quiet, normal... and suddenly I'm already thinking about you all the time, smiling like a fool when I remember something you said, and even missing you even if only five minutes have passed.\n\nThe truth is that you have something dangerous... because I don't just like you, I love you in every way. I like your way of being, your laugh, your way of talking... and also how, without doing much, you manage to provoke me more than I should admit... and even more when you're in your Coquita mode, because then I'm already done for.\n\nEverything feels different with you. You can make a normal day special, or if I'm in a bad mood, in two minutes you already have me laughing again. Although it also has to be said... you have a special talent for leaving me thinking about things that I'd better not say out loud, because then I expose myself... and it's even worse when I crave your kisses as if they were my favorite Takis.\n\nAnd yes, I might act like the interesting one sometimes... but the truth is that with you all the theater falls apart. You have me completely won over. You're that kind of person that I don't just want to hang out with... but to stay, to keep sharing moments, laughs, and also the occasional stolen kiss (or several, if you let me).\n\nThank you for being you, for putting up with me, for making me feel this way... and for becoming, without asking permission, one of my favorite parts of the day.\n\nAnd just so it's clear... if I keep teasing you, it's because I love you. And if I keep looking for you... it's because with you I always want a little more... even if that includes inviting a Coquita and some Takis just to have an excuse to see you. 🩷💚`
+            }
+        };
+
+        let lang = 'ES', isFirebaseActive = false, firebaseConfig, appId;
+        let app, auth, db, currentUser = null, activeTab = 'INICIO', viewMode = 'DESKTOP', isPlaying = false, showHeartsOverlay = false, currentStats = {}, currentWallpaperOpacity = 40, currentWpIndex = 0;
+
+        window.onload = async () => {
+            setLang('ES'); renderGrids(); renderHeartRings(); updateOpacityUI(); lucide.createIcons();
+            
+            // MUSICA AL TOCAR CUALQUIER LADO (RESTABLECIDA)
+            const musicTrigger = () => { 
+                const a = document.getElementById('bg-audio'); 
+                if (a && !isPlaying) { a.play().then(() => { isPlaying = true; updateMusicUI(); window.removeEventListener('click', musicTrigger); window.removeEventListener('touchstart', musicTrigger); window.removeEventListener('mousedown', musicTrigger); }).catch(e => {}); } 
+            };
+            window.addEventListener('click', musicTrigger);
+            window.addEventListener('touchstart', musicTrigger);
+            window.addEventListener('mousedown', musicTrigger);
+
+            window.addEventListener('mousedown', createRipple);
+            window.addEventListener('keydown', (e) => { 
+                if(e.key.toLowerCase() === 'p') togglePlay(e);
+                if(!document.getElementById('lightbox').classList.contains('hidden')){
+                    if(e.key === 'ArrowRight') changeLightboxImage(1);
+                    if(e.key === 'ArrowLeft') changeLightboxImage(-1);
+                }
+            });
+
+            try {
+                firebaseConfig = { apiKey: "AIzaSyBIf4-Sls4zIk2aj6GOI_Ol9HtKGKlI_Ag", authDomain: "perfilanime-8809f.firebaseapp.com", projectId: "perfilanime-8809f", storageBucket: "perfilanime-8809f.firebasestorage.app", messagingSenderId: "162868028576", appId: "1:162868028576:web:88f6276ab5c779bb6fd5c5" };
+                if (typeof __firebase_config !== 'undefined') { firebaseConfig = JSON.parse(__firebase_config); }
+                appId = typeof __app_id !== 'undefined' ? __app_id : 'perfilanime-prod';
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                isFirebaseActive = true;
+                const authInit = async () => {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) { await signInWithCustomToken(auth, __initial_auth_token); } 
+                    else { await signInAnonymously(auth); }
+                };
+                await authInit();
+                onAuthStateChanged(auth, u => { currentUser = u; if(u) initFirestore(); });
+            } catch(e) {}
+            setupDrag();
+        };
+
+        async function initFirestore() { 
+            if (!isFirebaseActive || !currentUser) return; 
+            const country = await (async () => { try { const res = await fetch('https://get.geojs.io/v1/ip/country.json'); const data = await res.json(); return data.country || 'UNKNOWN'; } catch(e) { return 'UNKNOWN'; } })(); 
+            const vRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'visits_countries'); 
+            if (!sessionStorage.getItem('visited')) {
+                try {
+                    await setDoc(vRef, { total: increment(1), [country]: increment(1) }, { merge: true });
+                    sessionStorage.setItem('visited', 'true');
+                } catch(err) {}
+            }
+            onSnapshot(vRef, (d) => { if(d.exists()) { currentStats = d.data(); document.getElementById('visits-count').innerText = currentStats.total || 0; } }); 
+        }
+
+        window.cycleWallpapers = (e) => { if(e) e.stopPropagation(); currentWpIndex = (currentWpIndex + 1) % wallpapersList.length; document.getElementById('wallpaper').style.backgroundImage = `url('${wallpapersList[currentWpIndex]}')`; updateWallpaperLabel(); };
+        function updateWallpaperLabel() { const label = document.getElementById('btn-wallpapers-label'); if(label) label.innerText = `${translations[lang].btnWallpapers} ${currentWpIndex + 1}`; }
+        window.adjustOpacity = () => { currentWallpaperOpacity += 10; if(currentWallpaperOpacity > 100) currentWallpaperOpacity = 0; document.getElementById('wallpaper').style.opacity = currentWallpaperOpacity / 100; updateOpacityUI(); };
+        function updateOpacityUI() { const bar = document.getElementById('opacity-bar'); if(!bar) return; let html = ''; for(let i=1; i<=10; i++) html += `<div class="opacity-dot ${(i * 10) <= currentWallpaperOpacity ? 'active' : ''}"></div>`; bar.innerHTML = html; }
+
+        window.setLang = (l) => {
+            lang = l; const t = translations[l]; document.getElementById('tab-INICIO').innerText = t.tabInicio; document.getElementById('tab-CARRETE').innerText = t.tabCarrete; document.getElementById('tab-RECUERDOS').innerText = t.tabRecuerdos; document.getElementById('label-married').innerText = t.labelMarried; document.getElementById('label-gallery').innerText = t.labelGallery; document.getElementById('label-dedication').innerText = t.labelDedication; document.getElementById('dedication-text').innerText = t.dedication; document.getElementById('dedication-footer').innerText = t.labelDedicationFooter;
+            updateWallpaperLabel(); updateViewModeUI(); document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('text-[#ff89a2]')); document.getElementById('btn-'+l.toLowerCase()).classList.add('text-[#ff89a2]'); initDate();
+        };
+
+        window.openStats = (e) => { if (e) e.stopPropagation(); const list = document.getElementById('stats-list'); let html = ''; const sorted = Object.keys(currentStats).filter(k => k !== 'total' && k !== 'UNKNOWN').sort((a, b) => currentStats[b] - currentStats[a]); sorted.forEach(code => { html += `<div class="flex flex-col items-center justify-center bg-white/5 p-4 rounded-2xl border border-white/5"><img src="https://flagcdn.com/w80/${code.toLowerCase()}.png" class="w-10 h-auto rounded-[2px] shadow-sm mb-2" alt="${code}"><span class="text-[12px] font-black text-[#ff89a2]">${currentStats[code]}</span></div>`; }); list.innerHTML = html || '<p class="col-span-full text-center py-4">...</p>'; document.getElementById('modal-stats').classList.remove('hidden'); };
+        window.closeStats = () => document.getElementById('modal-stats').classList.add('hidden');
+        window.togglePlay = (e) => { if (e) e.stopPropagation(); const a = document.getElementById('bg-audio'); if(a.paused) a.play(); else a.pause(); isPlaying = !a.paused; updateMusicUI(); };
+        function updateMusicUI() { const b = document.getElementById('play-btn'); if(b) b.innerHTML = isPlaying ? '<i data-lucide="pause" class="w-6 h-6 fill-[#ff89a2]"></i>' : '<i data-lucide="play" class="w-6 h-6 fill-[#ff89a2]"></i>'; lucide.createIcons(); }
+
+        window.toggleCascade = () => {
+            showHeartsOverlay = !showHeartsOverlay; const c = document.getElementById('heart-cascade-container'); const icon = document.getElementById('cascade-icon');
+            if(showHeartsOverlay) { c.classList.remove('hidden'); c.innerHTML = ''; c.style.opacity = '1'; for(let i=0; i<40; i++) { const h = document.createElement('div'); h.className = 'absolute animate-heart-cascade'; h.style.left = Math.random() * 100 + '%'; h.style.animationDelay = Math.random() * 5 + 's'; h.style.animationDuration = (3 + Math.random() * 4) + 's'; const color = Math.random() > 0.5 ? '#ff89a2' : '#ffffff'; h.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="${color}" stroke="${color}"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.505 4.044 3 5.5L12 21l7-7Z"/></svg>`; c.appendChild(h); } icon.setAttribute('data-lucide', 'arrow-down'); }
+            else { c.style.opacity = '0'; icon.setAttribute('data-lucide', 'arrow-up'); setTimeout(() => { if(!showHeartsOverlay) c.classList.add('hidden'); }, 2000); }
+            lucide.createIcons();
+        };
+
+        window.toggleViewMode = (e) => { if (e) e.stopPropagation(); viewMode = (viewMode === 'DESKTOP') ? 'MOBILE' : 'DESKTOP'; applyViewModeChanges(); };
+        function applyViewModeChanges() {
+            const w = document.getElementById('desktop-widgets'), icon = document.getElementById('view-mode-icon'), leftSidebar = document.getElementById('left-sidebar'), bottomControls = document.getElementById('bottom-controls'), rightColumn = document.getElementById('right-column'), sidebarCapsule = document.getElementById('sidebar-capsule');
+            if(viewMode === 'MOBILE') {
+                w.classList.remove('hidden', 'lg:flex'); w.classList.add('flex'); icon.innerHTML = '<i data-lucide="smartphone" class="w-6 h-6"></i>';
+                leftSidebar.appendChild(bottomControls); bottomControls.classList.add('flex-col', 'w-full', 'mt-10', 'h-auto'); bottomControls.classList.remove('h-[120px]', 'lg:h-[100px]'); sidebarCapsule.classList.replace('lg:rounded-full', 'rounded-[2.5rem]');
+            } else {
+                w.classList.add('hidden', 'lg:flex'); icon.innerHTML = '<i data-lucide="monitor" class="w-6 h-6"></i>';
+                rightColumn.appendChild(bottomControls); bottomControls.classList.remove('flex-col', 'w-full', 'mt-10', 'h-auto'); bottomControls.classList.add('h-[120px]', 'lg:h-[100px]'); sidebarCapsule.classList.replace('rounded-[2.5rem]', 'lg:rounded-full');
+            }
+            updateViewModeUI(); lucide.createIcons();
+        }
+        function updateViewModeUI() { const textEl = document.getElementById('view-mode-text'); if(textEl) textEl.innerText = (translations[lang].btnMode || "Modo: ") + (viewMode === 'DESKTOP' ? (translations[lang].pc || "PC") : (translations[lang].mobile || "Móvil")); }
+        window.setTab = (tab) => { activeTab = tab; document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-[#ff89a2]/70', 'text-white'); b.classList.add('text-gray-400'); }); document.getElementById('tab-'+tab).classList.replace('text-gray-400', 'text-white'); document.getElementById('tab-'+tab).classList.add('bg-[#ff89a2]/70'); document.getElementById('view-INICIO').classList.add('hidden'); document.getElementById('view-CARRETE').classList.add('hidden'); document.getElementById('view-RECUERDOS').classList.add('hidden'); document.getElementById('view-'+tab).classList.remove('hidden'); };
+        window.openLightbox = (img, list) => { currentLightboxList = list; currentLightboxIndex = list.indexOf(img); document.getElementById('lightbox-img').src = img; document.getElementById('lightbox').classList.remove('hidden'); };
+        window.closeLightbox = () => document.getElementById('lightbox').classList.add('hidden');
+        window.changeLightboxImage = (delta) => { currentLightboxIndex = (currentLightboxIndex + delta + currentLightboxList.length) % currentLightboxList.length; document.getElementById('lightbox-img').src = currentLightboxList[currentLightboxIndex]; };
+
+        function initDate() { const t = translations[lang], now = new Date(); document.getElementById('cal-day').innerText = now.getDate(); document.getElementById('cal-month').innerText = t.months[now.getMonth()]; const start = new Date('2023-03-03'); const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24)); document.getElementById('days-passed').innerText = `${diff} ${t.days}`; const d = now.getDate(); let nt = d < 3 ? new Date(now.getFullYear(), now.getMonth(), 3) : new Date(now.getFullYear(), now.getMonth()+1, 3); let lt = d < 3 ? new Date(now.getFullYear(), now.getMonth()-1, 3) : new Date(now.getFullYear(), now.getMonth(), 3); document.getElementById('fill-percent').innerText = Math.round(Math.max(0, Math.min(100, ((now - lt) / (nt - lt)) * 100))) + '%'; const left = Math.ceil((nt - now) / (1000 * 60 * 60 * 24)); document.getElementById('days-left-msg').innerText = left === 0 ? t.today : `${t.left}${left} d`; }
+        function renderHeartRings() { 
+            let h1 = '', h2 = '', h3 = '', h_left = ''; 
+            for(let i=0; i<8; i++){ 
+                h1 += `<div class="absolute" style="transform: rotate(${i*45}deg) translateY(-38px)"><i data-lucide="heart" class="w-2 h-2 text-[#ff89a2] fill-[#ff89a2]"></i></div>`; 
+                h2 += `<div class="absolute" style="transform: rotate(${i*45}deg) translateY(-38px)"><i data-lucide="heart" class="w-2 h-2 text-white fill-white opacity-80"></i></div>`; 
+                h3 += `<div class="absolute" style="transform: rotate(${i*45}deg) translateY(-34px)"><i data-lucide="heart" class="w-2 h-2 text-[#a2ffe8] fill-[#a2ffe8]"></i></div>`;
+                h_left += `<div class="absolute" style="transform: rotate(${i*45}deg) translateY(-38px)"><i data-lucide="heart" class="w-2 h-2 text-[#ff89a2] fill-[#ff89a2] opacity-50"></i></div>`;
+            } 
+            if(document.getElementById('heart-ring-1')) document.getElementById('heart-ring-1').innerHTML = h1; 
+            if(document.getElementById('heart-ring-2')) document.getElementById('heart-ring-2').innerHTML = h2; 
+            if(document.getElementById('heart-ring-wallpapers')) document.getElementById('heart-ring-wallpapers').innerHTML = h3; 
+            if(document.getElementById('heart-ring-left-decor')) document.getElementById('heart-ring-left-decor').innerHTML = h_left;
+            lucide.createIcons(); 
+        }
+        function startMusic() { const a = document.getElementById('bg-audio'); if(a && !isPlaying) { a.play().then(() => { isPlaying = true; updateMusicUI(); }).catch(e => {}); } }
+        function setupDrag() { const dragImg = document.getElementById('draggable-img'); let isDragging = false, startX, startY, curX = 0, curY = 0; if(!dragImg) return; dragImg.addEventListener('mousedown', e => { isDragging = true; startX = e.clientX - curX; startY = e.clientY - curY; dragImg.style.cursor = 'grabbing'; }); window.addEventListener('mousemove', e => { if(!isDragging) return; curX = e.clientX - startX; curY = e.clientY - startY; dragImg.style.transform = `scale(1.2) translate(${curX/10}px, ${curY/10}px)`; }); window.addEventListener('mouseup', () => { isDragging = false; dragImg.style.cursor = 'grab'; }); }
+        
+        function renderGrids() { 
+            window.galleryImagesGlobal = galleryImages; window.recuerdosImagesGlobal = recuerdosImages;
+            document.getElementById('carrete-grid').innerHTML = galleryImages.map((img) => `<div class="rounded-3xl overflow-hidden cursor-pointer border border-white/5 group shadow-lg" onclick="openLightbox('${img}', galleryImagesGlobal)"><img src="${img}" class="w-full h-auto transition-transform duration-1000 group-hover:scale-110"></div>`).join(''); 
+            document.getElementById('recuerdos-grid').innerHTML = recuerdosImages.map((img) => `<div class="flex flex-col items-center w-full"><div class="rounded-3xl overflow-hidden border border-[#ff89a2]/30 cursor-pointer group shadow-xl" onclick="openLightbox('${img}', recuerdosImagesGlobal)"><img src="${img}" class="w-full h-auto transition-transform duration-1000 group-hover:scale-105"></div></div>`).join(''); 
+        }
+        function createRipple(e) { const r = document.createElement('div'); r.className = 'ripple-ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 600); }
+    </script>
+</body>
+</html>
+
